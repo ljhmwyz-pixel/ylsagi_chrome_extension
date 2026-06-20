@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>YLS Codex Monitor</title>
+    <link rel="stylesheet" href="./popup.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <section id="dashboardView" class="view dashboard-view">
+        <header class="app-header">
+          <div class="account">
+            <span class="logo-frame">
+              <img class="logo" src="../assets/logo2.png" alt="" aria-hidden="true" />
+            </span>
+            <div class="account-copy">
+              <span class="eyebrow">YLS Codex Monitor</span>
+              <h1>Codex 用量</h1>
+              <p id="accountLabel">等待数据</p>
+            </div>
+          </div>
+          <div class="header-actions">
+            <span id="statusPill" class="status-pill neutral">未配置</span>
+            <button id="openSettingsButton" class="icon-button" type="button" aria-label="设置" title="设置">
+              <span class="icon icon-settings" aria-hidden="true"></span>
+            </button>
+          </div>
+        </header>
+
+        <section id="notice" class="notice hidden" role="status">
+          <span id="noticeText"></span>
+        </section>
+
+        <section class="card focus-card" aria-label="今日使用率">
+          <div class="focus-head">
+            <div class="focus-title">
+              <span class="label">今日用量</span>
+              <strong id="focusPercent">--%</strong>
+            </div>
+            <span id="riskLabel" class="risk-label neutral">等待刷新</span>
+          </div>
+          <div class="progress focus-progress" aria-hidden="true"><span id="focusBar"></span></div>
+          <div class="focus-foot">
+            <span>上次同步</span>
+            <strong id="lastFetched">-</strong>
+          </div>
+        </section>
+
+        <section class="usage-stack" aria-label="用量概览">
+          <article class="card usage-card">
+            <div class="usage-title">
+              <span>今日</span>
+              <strong id="todayPercent">--%</strong>
+            </div>
+            <div class="progress small-progress" aria-hidden="true"><span id="todayBar"></span></div>
+            <div class="usage-meta">
+              <div>
+                <span>剩余额度</span>
+                <strong id="todayRemaining">-</strong>
+              </div>
+              <div>
+                <span>请求数</span>
+                <strong id="todayRequests">-</strong>
+              </div>
+            </div>
+          </article>
+
+          <article class="card usage-card">
+            <div class="usage-title">
+              <span>本周</span>
+              <strong id="weekPercent">--%</strong>
+            </div>
+            <div class="progress small-progress" aria-hidden="true"><span id="weekBar"></span></div>
+            <div class="usage-meta">
+              <div>
+                <span>剩余额度</span>
+                <strong id="weekRemaining">-</strong>
+              </div>
+              <div>
+                <span>Token</span>
+                <strong id="weekTokens">-</strong>
+              </div>
+            </div>
+          </article>
+        </section>
+
+        <section class="metric-strip" aria-label="账户明细">
+          <div>
+            <span>套餐</span>
+            <strong id="packageLevel">-</strong>
+          </div>
+          <div>
+            <span>总额度</span>
+            <strong id="totalQuota">-</strong>
+          </div>
+          <div>
+            <span>余额</span>
+            <strong id="balance">-</strong>
+          </div>
+          <div>
+            <span>数据源</span>
+            <strong id="cacheState">-</strong>
+          </div>
+        </section>
+
+        <section class="bottom-bar" aria-label="操作">
+          <div class="refresh-note">
+            <span>下次同步</span>
+            <strong id="nextRefresh">-</strong>
+          </div>
+          <button id="refreshButton" class="button primary" type="button">
+            <span class="icon icon-refresh" aria-hidden="true"></span>
+            <span id="refreshButtonLabel">刷新</span>
+          </button>
+        </section>
+
+        <details class="card raw-panel">
+          <summary>原始数据</summary>
+          <pre id="rawJson">暂无数据</pre>
+        </details>
+      </section>
+
+      <section id="settingsView" class="view settings-view hidden">
+        <header class="app-header">
+          <div class="account">
+            <button id="backButton" class="icon-button" type="button" aria-label="返回" title="返回">
+              <span class="icon icon-back" aria-hidden="true"></span>
+            </button>
+            <div class="account-copy">
+              <span class="eyebrow">Control Plane</span>
+              <h1>设置</h1>
+              <p>Token 与自动刷新</p>
+            </div>
+          </div>
+        </header>
+
+        <section class="card settings-card">
+          <label>
+            <span>Bearer Token</span>
+            <input
+              id="tokenInput"
+              type="password"
+              autocomplete="off"
+              spellcheck="false"
+              placeholder="粘贴 token 或 Bearer token"
+            />
+          </label>
+          <label>
+            <span>自动刷新</span>
+            <select id="refreshSelect">
+              <option value="30">30 秒</option>
+              <option value="60">1 分钟</option>
+              <option value="300">5 分钟</option>
+              <option value="900">15 分钟</option>
+              <option value="1800">30 分钟</option>
+              <option value="3600">1 小时</option>
+            </select>
+          </label>
+          <p class="hint">Token 只保存在本机 Chrome storage，仅用于请求 YLS Codex 接口。</p>
+        </section>
+
+        <section class="settings-actions">
+          <button id="saveButton" class="button primary" type="button">
+            <span class="icon icon-shield" aria-hidden="true"></span>
+            <span>保存并刷新</span>
+          </button>
+          <button id="clearButton" class="button danger" type="button">
+            <span class="icon icon-trash" aria-hidden="true"></span>
+            <span>清除 Token</span>
+          </button>
+        </section>
+      </section>
+    </main>
+
+    <script type="module" src="./popup.js"></script>
+  </body>
+</html>

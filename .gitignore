@@ -1,0 +1,27 @@
+# OS/editor noise
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Local environment and secrets
+.env
+.env.*
+*.pem
+*.key
+*.p12
+*.crx
+
+# Logs and temporary files
+*.log
+*.tmp
+*.temp
+popup-preview.png
+popup-settings-preview.png
+
+# Dependency/build caches
+node_modules/
+vendor/
+/dist/
+/build/
+coverage/
